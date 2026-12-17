@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claudio</title>
+<meta name="description" content="Claudio, artiest, producer en songwriter uit Groningen. Muziek, links en maillijst.">
+<meta name="theme-color" content="#0c414c">
+<meta property="og:title" content="Claudio">
+<meta property="og:description" content="album coming soon...">
+<meta property="og:url" content="https://claudiomusic.nl">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- Kleuren ----------
+   diepzee  #0c414c  jouw kleur, de basis
+   afgrond  #04191e  randen en schaduw
+   rood     #ff3324  de naam, als een wekkerdisplay
+   roze     #ff9eb4  de typtekst
+   creme    #e9dcc4  gewone tekst, als vergeeld filmpapier
+   amber    #ff8a3d  alleen in de lichtlekken en de filmrand
+-------------------------------- */
+:root{
+  --diepzee:#0c414c;
+  --afgrond:#04191e;
+  --rood:#ff3324;
+  --roze:#ff9eb4;
+  --creme:#e9dcc4;
+  --amber:#ff8a3d;
+  --kolom:min(92vw, 34rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--afgrond)}
+body{
+  margin:0;
+  min-height:100svh;
+  color:var(--creme);
+  font-family:"Archivo","Arial Narrow",Arial,sans-serif;
+  font-stretch:92%;
+  font-size:1.0625rem;
+  line-height:1.5;
+  background:var(--diepzee);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(120% 80% at 50% 18%, #11515e 0%, var(--diepzee) 45%, #08323b 80%, #062830 100%);
+}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Beeld dat licht verspringt (gate weave) ---------- */
+#film{will-change:transform}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:64svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(.75rem, 2.5vw, 1.5rem);
+  padding:clamp(3rem, 10vh, 6rem) 0 2rem;
+}
+@media (max-width:600px){
+  .hero{min-height:46svh;padding:3.5rem 0 1.5rem}
+}
+#naam{display:block;width:min(92vw, 780px);height:auto;overflow:visible}
+#naam .s{fill:var(--rood);opacity:.045;transition:none}
+#naam .s.on{opacity:1}
+#naam.test .s{opacity:1}
+#naam.donker .s{opacity:.045}
+#naam .s.on.uit{opacity:.18}
+
+#typ{
+  display:block;
+  width:min(92vw, 520px);
+  height:clamp(40px, 10vw, 62px);
+  image-rendering:pixelated;
+  filter:blur(.65px) drop-shadow(0 0 9px rgba(255,158,180,.35));
+}
+.no-js #typ{display:none}
+.no-js .hero h1{position:static;width:auto;height:auto;margin:0;clip:auto;color:var(--rood);font-size:4rem;letter-spacing:.2em}
+
+/* ---------- Inhoud ---------- */
+main{width:var(--kolom);margin:0 auto;display:grid;gap:clamp(3.5rem, 9vw, 5.5rem);padding-bottom:4rem}
+h2{
+  margin:0;
+  font-weight:600;
+  font-stretch:78%;
+  font-size:clamp(1.5rem, 4.5vw, 1.875rem);
+  line-height:1.15;
+  letter-spacing:.01em;
+}
+.onder{margin:.25rem 0 0;color:rgba(233,220,196,.62);font-size:.95rem}
+
+/* Video in een filmvenster */
+.venster{
+  margin-top:1.1rem;
+  position:relative;
+  aspect-ratio:16/9;
+  border-radius:14px;
+  padding:7px;
+  background:var(--afgrond);
+  box-shadow:
+    0 0 0 1px rgba(233,220,196,.14),
+    0 18px 50px -12px rgba(0,0,0,.6);
+}
+.venster iframe{
+  width:100%;height:100%;border:0;display:block;
+  border-radius:9px;
+  background:#000;
+}
+
+/* Links als voorkeurszenders op een oude wekkerradio */
+.links{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+.links a{
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  gap:1rem;
+  min-height:3.5rem;
+  padding:.8rem 1.1rem;
+  text-decoration:none;
+  background:rgba(4,25,30,.42);
+  border:1px solid rgba(233,220,196,.12);
+  border-radius:4px;
+}
+.led{
+  width:9px;height:9px;border-radius:50%;
+  background:#4a1712;
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.6);
+}
+.links .naam{font-size:1.2rem;font-weight:500;font-stretch:88%}
+.links .wat{font-size:.9rem;color:rgba(233,220,196,.55)}
+.links a:hover .led,
+.links a:focus-visible .led{
+  background:var(--rood);
+  box-shadow:0 0 6px 1px rgba(255,51,36,.85), 0 0 18px 4px rgba(255,51,36,.35);
+}
+.links a:hover{border-color:rgba(233,220,196,.28);background:rgba(4,25,30,.6)}
+a:focus-visible{outline:2px solid var(--roze);outline-offset:3px}
+
+/* Maillijst (Kit) */
+.mail p{margin:.4rem 0 1.1rem;max-width:34ch;color:rgba(233,220,196,.82)}
+.formkit-form[data-uid]{
+  background:transparent !important;
+  border:0 !important;
+  max-width:none !important;
+  font-family:inherit !important;
+}
+.formkit-form[data-uid] [data-style="clean"],
+.formkit-form[data-uid] .formkit-fields{padding:0 !important}
+.formkit-form[data-uid] .formkit-input{
+  background:rgba(4,25,30,.6) !important;
+  color:var(--creme) !important;
+  border:1px solid rgba(233,220,196,.25) !important;
+  border-radius:4px !important;
+  font-family:inherit !important;
+}
+.formkit-form[data-uid] .formkit-input::placeholder{color:rgba(233,220,196,.5) !important}
+.formkit-form[data-uid] .formkit-submit{
+  background:var(--rood) !important;
+  color:#1c0503 !important;
+  border-radius:4px !important;
+  font-family:inherit !important;
+  font-weight:600 !important;
+}
+.formkit-form[data-uid] .formkit-submit > span{background:transparent !important}
+/* Kit-badge: in de stijl van de site, gedimd maar leesbaar */
+.formkit-form[data-uid] .formkit-powered-by-convertkit-container{margin:.9rem 0 0 !important;justify-content:flex-start !important}
+.formkit-form[data-uid] .formkit-powered-by-convertkit{
+  background:transparent !important;
+  border:1px solid rgba(233,220,196,.35) !important;
+  border-radius:4px !important;
+  color:var(--creme) !important;
+  font-family:inherit !important;
+  font-size:12px !important;
+  opacity:.55 !important;
+  box-shadow:none !important;
+}
+
+footer{
+  width:var(--kolom);margin:0 auto;
+  padding:2rem 0 calc(3rem + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(233,220,196,.12);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;
+  font-size:.95rem;color:rgba(233,220,196,.62);
+}
+footer a{text-decoration-color:rgba(233,220,196,.35);text-underline-offset:3px}
+footer p{margin:0}
+
+/* Beige tekst: lichte waas, grove randen en een klein spoor naar links */
+h2, .onder, .links .naam, .links .wat, .mail > p, footer a, footer p, .leeg-venster p{
+  filter:url(#kruim);
+  text-shadow:-3px 0 1px rgba(233,220,196,.16), -7px 0 3px rgba(233,220,196,.07);
+}
+@media (prefers-reduced-motion: reduce){
+  h2, .onder, .links .naam, .links .wat, .mail > p, footer a, footer p{text-shadow:none}
+}
+
+/* Alles in kleine letters */
+main, footer{text-transform:lowercase}
+footer .label{text-transform:none}
+
+/* ---------- Filmlagen bovenop alles ---------- */
+.fx{position:fixed;pointer-events:none;z-index:10}
+.lek{
+  inset:-10%;
+  background:
+    radial-gradient(38vmax 28vmax at 2% 18%, rgba(255,138,61,.75), transparent 70%),
+    radial-gradient(26vmax 36vmax at 100% 88%, rgba(255,51,36,.5), transparent 70%);
+  mix-blend-mode:screen;
+  filter:blur(24px);
+  opacity:.12;
+  animation:lek 19s ease-in-out infinite;
+}
+@keyframes lek{
+  0%  {opacity:.08;transform:translate(0,0)}
+  30% {opacity:.34;transform:translate(3vw,-2vh)}
+  45% {opacity:.14;transform:translate(1vw,0)}
+  68% {opacity:.4; transform:translate(-2vw,3vh)}
+  100%{opacity:.08;transform:translate(0,0)}
+}
+.korrel{
+  inset:-60px;
+  background-size:220px 220px;
+  mix-blend-mode:overlay;
+  opacity:.17;
+}
+.stof{inset:0;width:100vw;height:100vh}
+.flikker{inset:0;background:#fff4e2;mix-blend-mode:overlay;opacity:0}
+.flikker.donker{background:#000;mix-blend-mode:normal}
+.vignet{
+  inset:0;
+  background:radial-gradient(ellipse 85% 75% at 50% 45%, transparent 50%, rgba(2,14,17,.5) 82%, rgba(1,8,10,.88) 100%);
+}
+
+/* Wie minder beweging wil, krijgt een stilstaand beeld */
+@media (prefers-reduced-motion: reduce){
+  .lek{animation:none;opacity:.18}
+}
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.replace('no-js','js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="kruim" x="-4%" y="-25%" width="108%" height="150%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="0.5"/>
+    <feComponentTransfer><feFuncA type="discrete" tableValues="0 .3 .6 .85 1"/></feComponentTransfer>
+  </filter>
+</svg>
+
+<div id="film">
+  <header class="hero">
+    <h1 class="sr-only">Claudio</h1>
+    <svg id="naam" viewBox="-30 -18 580 136" aria-hidden="true"></svg>
+    <canvas id="typ" role="img" aria-label="album coming soon..."></canvas>
+  </header>
+
+  <main>
+    <section class="video" aria-labelledby="video-titel">
+      <h2 id="video-titel">Op De Loer</h2>
+      <div class="venster">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/U_f8P_pQ1xM"
+          title="Claudio, Op De Loer (YouTube)"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <nav aria-label="Luister en volg Claudio">
+      <ul class="links">
+        <li><a href="https://open.spotify.com/artist/71VXnuUFVovyRzxIEhHRKj"><span class="led"></span><span class="naam">Spotify</span><span class="wat">luister</span></a></li>
+        <li><a href="https://music.apple.com/nl/artist/claudio/1884292991"><span class="led"></span><span class="naam">Apple Music</span><span class="wat">luister</span></a></li>
+        <li><a href="https://www.youtube.com/@claudiomuziek"><span class="led"></span><span class="naam">YouTube</span><span class="wat">kijk</span></a></li>
+        <li><a href="https://www.instagram.com/claudiomuziek/"><span class="led"></span><span class="naam">Instagram</span><span class="wat">volg</span></a></li>
+        <li><a href="https://www.tiktok.com/@claudiomuziek"><span class="led"></span><span class="naam">TikTok</span><span class="wat">volg</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="mail" aria-labelledby="mail-titel">
+      <h2 id="mail-titel">Maillijst</h2>
+      <p>Af en toe een brief over waar ik aan werk, wat me bezighoudt, of waarin ik naar jouw mening vraag.</p>
+      <script async data-uid="97461a937f" src="https://claudioaudio.kit.com/97461a937f/index.js"></script>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:claudio@claudiomusic.nl">claudio@claudiomusic.nl</a>
+    <p class="label">© 2027 CLAUDIO AUDIO</p>
+  </footer>
+</div>
+
+<!-- Filmlagen -->
+<div class="fx lek" aria-hidden="true"></div>
+<div class="fx korrel" id="korrel" aria-hidden="true"></div>
+<canvas class="fx stof" id="stof" aria-hidden="true"></canvas>
+<div class="fx flikker" id="flikker" aria-hidden="true"></div>
+<div class="fx vignet" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const STIL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  /* ================= 16-segment naam ================= */
+  const W = 56, H = 100, XM = 28, YM = 50, STAP = 78;
+  const SEG = {
+    a1:[0,0,XM,0], a2:[XM,0,W,0],
+    f:[0,0,0,YM],  b:[W,0,W,YM],
+    g1:[0,YM,XM,YM], g2:[XM,YM,W,YM],
+    e:[0,YM,0,H],  c:[W,YM,W,H],
+    d1:[0,H,XM,H], d2:[XM,H,W,H],
+    i:[XM,0,XM,YM], l:[XM,YM,XM,H],
+    h:[0,0,XM,YM], j:[W,0,XM,YM], k:[0,H,XM,YM], m:[W,H,XM,YM]
+  };
+  const DIAG = new Set(['h','j','k','m']);
+  const LETTERS = {
+    C:['a1','a2','f','e','d1','d2'],
+    L:['f','e','d1','d2'],
+    A:['a1','a2','f','b','e','c','g1','g2'],
+    U:['f','b','e','c','d1','d2'],
+    D:['a1','a2','b','c','d1','d2','i','l'],
+    I:['a1','a2','i','l','d1','d2'],
+    O:['a1','a2','f','b','e','c','d1','d2']
+  };
+  function poly(x1,y1,x2,y2,diag){
+    const t = diag ? 5.5 : 7, g = diag ? 12.5 : 4.2;
+    const L = Math.hypot(x2-x1, y2-y1), dx = (x2-x1)/L, dy = (y2-y1)/L, nx = -dy, ny = dx, h = t/2;
+    const ax = x1+dx*g, ay = y1+dy*g, bx = x2-dx*g, by = y2-dy*g;
+    return [[ax,ay],[ax+dx*h+nx*h, ay+dy*h+ny*h],[bx-dx*h+nx*h, by-dy*h+ny*h],
+            [bx,by],[bx-dx*h-nx*h, by-dy*h-ny*h],[ax+dx*h-nx*h, ay+dy*h-ny*h]]
+      .map(p => p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ');
+  }
+  const naam = document.getElementById('naam');
+  let svg = '<defs><filter id="halo" x="-15%" y="-40%" width="130%" height="180%">'
+    + '<feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="zacht"/>'
+    + '<feGaussianBlur in="SourceGraphic" stdDeviation="7" result="gloed"/>'
+    + '<feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="kern"/>'
+    + '<feMerge><feMergeNode in="gloed"/><feMergeNode in="kern"/><feMergeNode in="zacht"/></feMerge>'
+    + '</filter></defs><g transform="skewX(-7)" filter="url(#halo)">';
+  'CLAUDIO'.split('').forEach((ch, n) => {
+    const aan = new Set(LETTERS[ch]);
+    svg += '<g transform="translate(' + (n*STAP) + ',0)">';
+    for (const k in SEG) {
+      svg += '<polygon class="s' + (aan.has(k) ? ' on' : '') + '" points="' + poly(...SEG[k], DIAG.has(k)) + '"/>';
+    }
+    svg += '</g>';
+  });
+  naam.innerHTML = svg + '</g>';
+  const aanSegs = [...naam.querySelectorAll('.s.on')];
+
+  /* Opstarten zoals een wekker na stroomuitval: alles even aan, dan de naam */
+  let naamKlaar = STIL;
+  if (!STIL) {
+    naam.classList.add('donker');
+    setTimeout(() => { naam.classList.remove('donker'); naam.classList.add('test'); }, 350);
+    setTimeout(() => { naam.classList.remove('test'); naam.classList.add('donker'); }, 900);
+    setTimeout(() => { naam.classList.remove('donker'); }, 1050);
+    setTimeout(() => { naam.classList.add('donker'); }, 1120);
+    setTimeout(() => { naam.classList.remove('donker'); naamKlaar = true; }, 1190);
+  }
+
+  /* ================= Bitcrushed typtekst ================= */
+  const TEKST = 'album coming soon...';
+  const typ = document.getElementById('typ');
+  const tctx = typ.getContext('2d');
+  const laag = document.createElement('canvas');
+  const lctx = laag.getContext('2d', { willReadFrequently: true });
+  const spoor = document.createElement('canvas');
+  const sctx2 = spoor.getContext('2d');
+  const CRUSH = 2.6;
+  let lw, lh, fontPx, startX, baseY;
+
+  function maatTyp() {
+    const r = typ.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    typ.width = Math.round(r.width * dpr);
+    typ.height = Math.round(r.height * dpr);
+    lw = Math.ceil(r.width / CRUSH);
+    lh = Math.ceil(r.height / CRUSH);
+    laag.width = spoor.width = lw;
+    laag.height = spoor.height = lh;
+    fontPx = Math.max(9, Math.round(lh * 0.6));
+    lctx.font = sctx2.font = '500 ' + fontPx + 'px Archivo, "Arial Narrow", Arial, sans-serif';
+    startX = Math.round((lw - lctx.measureText(TEKST).width) / 2);
+    baseY = Math.round(lh * 0.5);
+  }
+
+  let fase = 'wacht', n = 0, volgende = performance.now() + (STIL ? 0 : 1500), glitch = 0;
+
+  function stapTyp(nu) {
+    if (STIL) { n = TEKST.length; return; }
+    if (nu < volgende) return;
+    if (fase === 'wacht') { fase = 'typ'; n = 0; }
+    if (fase === 'typ') {
+      n++;
+      const ch = TEKST[n - 1];
+      volgende = nu + (ch === '.' ? rnd(260, 420) : ch === ' ' ? rnd(140, 220) : rnd(75, 160));
+      if (n >= TEKST.length) { fase = 'houd'; volgende = nu + 4200; }
+    } else if (fase === 'houd') {
+      fase = 'weg'; volgende = nu + 520;
+    } else if (fase === 'weg') {
+      fase = 'leeg'; n = 0; volgende = nu + 800;
+    } else if (fase === 'leeg') {
+      fase = 'typ'; volgende = nu + 120;
+    }
+  }
+
+  function tekenTyp(nu) {
+    const tekst = TEKST.slice(0, n);
+    lctx.clearRect(0, 0, lw, lh);
+    lctx.textBaseline = 'middle';
+    sctx2.textBaseline = 'middle';
+
+    if (tekst && fase !== 'leeg') {
+      // het spoor: een uitgesmeerde schaduw links van de tekst
+      sctx2.clearRect(0, 0, lw, lh);
+      sctx2.fillStyle = '#ff9eb4';
+      sctx2.fillText(tekst, startX, baseY);
+      const lengte = fase === 'weg' ? 22 : 12 + Math.random() * 4;
+      for (let s = lengte; s >= 1; s--) {
+        lctx.globalAlpha = 0.07 * (1 - s / (lengte + 1));
+        lctx.drawImage(spoor, -s * 1.15, (Math.random() < .1 ? 1 : 0));
+      }
+      lctx.globalAlpha = fase === 'weg' ? Math.max(0, 1 - glitch) : 1;
+      lctx.fillStyle = '#ff9eb4';
+      lctx.fillText(tekst, startX, baseY);
+      lctx.globalAlpha = 1;
+
+      // cursor
+      if (fase !== 'weg' && Math.floor(nu / 480) % 2 === 0) {
+        const cx = startX + lctx.measureText(tekst).width + 1;
+        lctx.fillRect(Math.round(cx), Math.round(baseY - fontPx * 0.42), Math.max(2, Math.round(fontPx * 0.42)), Math.round(fontPx * 0.84));
+      }
+    }
+
+    // bitcrush: alfa in vier treden
+    const img = lctx.getImageData(0, 0, lw, lh), d = img.data;
+    for (let p = 3; p < d.length; p += 4) d[p] = Math.round(d[p] / 64) * 64;
+    lctx.putImageData(img, 0, 0);
+
+    // compressieblokjes: stukjes beeld die een paar pixels verspringen
+    const blokken = fase === 'weg' ? 14 : (Math.random() < .35 ? 1 + (Math.random() * 3 | 0) : 0);
+    for (let b = 0; b < blokken; b++) {
+      const bw = 4, bx = (Math.random() * (lw - bw)) | 0, by = (Math.random() * (lh - bw)) | 0;
+      const stuk = lctx.getImageData(bx, by, bw * 2, bw);
+      lctx.putImageData(stuk, bx + ((Math.random() * 6 - 3) | 0), by);
+    }
+    // vage blokjes in de achtergrond, zoals bij een kapotte videostream
+    if (Math.random() < .5) {
+      lctx.fillStyle = Math.random() < .5 ? 'rgba(255,158,180,.06)' : 'rgba(150,215,225,.05)';
+      for (let b = 0; b < 4; b++) lctx.fillRect((Math.random() * lw) | 0, (Math.random() * lh) | 0, 4, 4);
+    }
+
+    tctx.imageSmoothingEnabled = false;
+    tctx.clearRect(0, 0, typ.width, typ.height);
+    tctx.drawImage(laag, 0, 0, typ.width, typ.height);
+  }
+
+  /* ================= Filmlagen ================= */
+  const korrel = document.getElementById('korrel');
+  (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 220;
+    const x = c.getContext('2d'), d = x.createImageData(220, 220);
+    for (let i = 0; i < d.data.length; i += 4) {
+      const v = (Math.random() * 255) | 0;
+      d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = 255;
+    }
+    x.putImageData(d, 0, 0);
+    korrel.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  })();
+
+  const stof = document.getElementById('stof');
+  const sctx = stof.getContext('2d');
+  function maatStof() { stof.width = innerWidth; stof.height = innerHeight; }
+  let kras = null;
+  function tekenStof() {
+    const w = stof.width, h = stof.height;
+    sctx.clearRect(0, 0, w, h);
+    // stofjes
+    if (Math.random() < .55) {
+      const aantal = 1 + (Math.random() * 3 | 0);
+      for (let i = 0; i < aantal; i++) {
+        sctx.fillStyle = Math.random() < .6 ? 'rgba(6,4,3,.65)' : 'rgba(245,236,215,.55)';
+        sctx.beginPath();
+        sctx.ellipse(Math.random() * w, Math.random() * h, rnd(.6, 2.2), rnd(.6, 1.8), Math.random() * 3, 0, 7);
+        sctx.fill();
+      }
+    }
+    // haartje
+    if (Math.random() < .05) {
+      const x = Math.random() * w, y = Math.random() * h, l = rnd(20, 70);
+      sctx.strokeStyle = 'rgba(8,6,4,.55)'; sctx.lineWidth = .9;
+      sctx.beginPath(); sctx.moveTo(x, y);
+      sctx.bezierCurveTo(x + rnd(-l, l), y + rnd(-l, l), x + rnd(-l, l), y + rnd(-l, l), x + rnd(-l, l), y + rnd(-l, l));
+      sctx.stroke();
+    }
+    // verticale kras die een paar frames blijft
+    if (!kras && Math.random() < .025) kras = { x: Math.random() * w, leven: 4 + (Math.random() * 26 | 0), licht: Math.random() < .6 };
+    if (kras) {
+      kras.x += rnd(-1.2, 1.2);
+      sctx.strokeStyle = kras.licht ? 'rgba(245,236,215,.22)' : 'rgba(4,3,2,.35)';
+      sctx.lineWidth = rnd(.6, 1.4);
+      sctx.beginPath(); sctx.moveTo(kras.x, 0); sctx.lineTo(kras.x + rnd(-2, 2), h); sctx.stroke();
+      if (--kras.leven <= 0) kras = null;
+    }
+  }
+
+  const film = document.getElementById('film');
+  const flikker = document.getElementById('flikker');
+  let wx = 0, wy = 0, sprong = 0, weavePauze = false;
+  document.querySelector('.mail').addEventListener('focusin', () => weavePauze = true);
+  document.querySelector('.mail').addEventListener('focusout', () => weavePauze = false);
+
+  function filmFrame() {
+    // korrel op een nieuwe plek
+    korrel.style.transform = 'translate(' + ((Math.random() * 60 - 30) | 0) + 'px,' + ((Math.random() * 60 - 30) | 0) + 'px)';
+    // flikkering van de projectorlamp
+    const r = Math.random();
+    if (r < .03) { flikker.classList.add('donker'); flikker.style.opacity = rnd(.06, .12); }
+    else { flikker.classList.remove('donker'); flikker.style.opacity = r < .12 ? rnd(.08, .14) : rnd(0, .05); }
+    // beeld dat net niet stil staat in de projector
+    if (!weavePauze) {
+      wx += ((Math.random() - .5) * 1.4 - wx) * .5;
+      wy += ((Math.random() - .5) * 1.8 - wy) * .5;
+      if (Math.random() < .004) sprong = rnd(5, 9);
+      film.style.transform = 'translate3d(' + wx.toFixed(2) + 'px,' + (wy + sprong).toFixed(2) + 'px,0)';
+      sprong *= .35;
+    }
+    // de naam flikkert licht, soms valt er een segment even weg
+    if (naamKlaar) {
+      naam.style.opacity = Math.random() < .015 ? rnd(.55, .7) : rnd(.86, 1).toFixed(3);
+      if (Math.random() < .03) {
+        const s = aanSegs[(Math.random() * aanSegs.length) | 0];
+        s.classList.add('uit');
+        setTimeout(() => s.classList.remove('uit'), rnd(70, 260));
+      }
+    }
+    tekenStof();
+  }
+
+  /* ================= Starten ================= */
+  function maat() { maatTyp(); maatStof(); }
+  addEventListener('resize', maat);
+  const start = () => {
+    maat();
+    if (STIL) { n = TEKST.length; fase = 'houd'; tekenTyp(0); return; }
+    let vorige = 0;
+    (function lus(nu) {
+      requestAnimationFrame(lus);
+      if (nu - vorige < 1000 / 12) return;   // 12 beelden per seconde, zoals oude film op halve snelheid
+      vorige = nu;
+      stapTyp(nu);
+      if (fase === 'weg') glitch = Math.min(1, glitch + .22); else glitch = 0;
+      tekenTyp(nu);
+      filmFrame();
+    })(0);
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+</script>
+</body>
+</html>
