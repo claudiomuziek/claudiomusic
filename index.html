@@ -17,20 +17,26 @@
 
 <style>
 /* ---------- Kleuren ----------
-   diepzee  #0c414c  jouw kleur, de basis
-   afgrond  #04191e  randen en schaduw
-   rood     #ff3324  de naam, als een wekkerdisplay
-   roze     #ff9eb4  de typtekst
-   creme    #e9dcc4  gewone tekst, als vergeeld filmpapier
-   amber    #ff8a3d  alleen in de lichtlekken en de filmrand
+   Dark Teal        #0c414c  de basis
+   Tea Green        #cadbc0  alle tekst, ook de typtekst
+   Burnt Tangerine  #e3170a  de naam, de aanmeldknop en de rode gloed bij de knoppen
+   Midnight Violet  #2f0a28  heel subtiel, alleen in de schaduwen en randen
 -------------------------------- */
 :root{
   --diepzee:#0c414c;
-  --afgrond:#04191e;
-  --rood:#ff3324;
-  --roze:#ff9eb4;
-  --creme:#e9dcc4;
-  --amber:#ff8a3d;
+  --afgrond:#170b19;
+  --rood:#e3170a;
+  --creme:#cadbc0;
+  /* dezelfde kleuren als losse r,g,b-waarden, voor doorzichtige varianten */
+  --creme-rgb:202,219,192;
+  --rood-rgb:227,23,10;
+  --typ:#cadbc0;
+  --typ-rgb:202,219,192;
+  --schaduw-rgb:22,15,30;
+  --vignet-rgb:26,12,28;
+  --vignet2-rgb:8,6,11;
+  --lek1-rgb:227,23,10;
+  --lek2-rgb:227,23,10;
   --kolom:min(92vw, 34rem);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -79,7 +85,7 @@ a{color:inherit}
   width:min(92vw, 520px);
   height:clamp(40px, 10vw, 62px);
   image-rendering:pixelated;
-  filter:blur(.65px) drop-shadow(0 0 9px rgba(255,158,180,.35));
+  filter:blur(.65px) drop-shadow(0 0 9px rgba(var(--typ-rgb),.35));
 }
 .no-js #typ{display:none}
 .no-js .hero h1{position:static;width:auto;height:auto;margin:0;clip:auto;color:var(--rood);font-size:4rem;letter-spacing:.2em}
@@ -94,7 +100,7 @@ h2{
   line-height:1.15;
   letter-spacing:.01em;
 }
-.onder{margin:.25rem 0 0;color:rgba(233,220,196,.62);font-size:.95rem}
+.onder{margin:.25rem 0 0;color:rgba(var(--creme-rgb),.62);font-size:.95rem}
 
 /* Video in een filmvenster */
 .venster{
@@ -105,7 +111,7 @@ h2{
   padding:7px;
   background:var(--afgrond);
   box-shadow:
-    0 0 0 1px rgba(233,220,196,.14),
+    0 0 0 1px rgba(var(--creme-rgb),.14),
     0 18px 50px -12px rgba(0,0,0,.6);
 }
 .venster iframe{
@@ -114,37 +120,51 @@ h2{
   background:#000;
 }
 
-/* Links als voorkeurszenders op een oude wekkerradio */
-.links{display:grid;gap:.5rem;margin:0;padding:0;list-style:none}
+/* Links: gecentreerd */
+.links{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}
 .links a{
-  display:grid;
-  grid-template-columns:auto 1fr auto;
-  align-items:center;
-  gap:1rem;
+  position:relative;
+  display:flex;justify-content:center;align-items:center;
   min-height:3.5rem;
-  padding:.8rem 1.1rem;
+  padding:.85rem 1rem;
+  text-align:center;
   text-decoration:none;
-  background:rgba(4,25,30,.42);
-  border:1px solid rgba(233,220,196,.12);
+  background:rgba(var(--schaduw-rgb),.42);
+  border:1px solid rgba(var(--creme-rgb),.14);
   border-radius:4px;
 }
-.led{
-  width:9px;height:9px;border-radius:50%;
-  background:#4a1712;
-  box-shadow:inset 0 1px 1px rgba(0,0,0,.6);
+.links .naam{font-size:1.2rem;font-weight:500;font-stretch:88%;letter-spacing:.08em}
+.links .wat{display:none}
+
+/* Label: dubbele rand zoals een etiket op een filmblik */
+.links{gap:.9rem}
+.links a{
+  background:rgba(var(--creme-rgb),.03);
+  border:1px solid rgba(var(--creme-rgb),.4);
+  border-radius:2px;
+  transition:border-color .15s, box-shadow .15s, background-color .15s;
 }
-.links .naam{font-size:1.2rem;font-weight:500;font-stretch:88%}
-.links .wat{font-size:.9rem;color:rgba(233,220,196,.55)}
-.links a:hover .led,
-.links a:focus-visible .led{
-  background:var(--rood);
-  box-shadow:0 0 6px 1px rgba(255,51,36,.85), 0 0 18px 4px rgba(255,51,36,.35);
+.links a::after{
+  content:"";position:absolute;inset:-5px;pointer-events:none;
+  border:1px solid rgba(var(--creme-rgb),.13);border-radius:3px;
+  transition:border-color .15s;
 }
-.links a:hover{border-color:rgba(233,220,196,.28);background:rgba(4,25,30,.6)}
-a:focus-visible{outline:2px solid var(--roze);outline-offset:3px}
+.links .naam{transition:color .15s, text-shadow .15s}
+/* Bij aanraken gloeit het label rood op */
+.links a:hover, .links a:focus-visible, .links a:active{
+  background:rgba(var(--rood-rgb),.07);
+  border-color:var(--rood);
+  box-shadow:0 0 10px rgba(var(--rood-rgb),.45), inset 0 0 14px rgba(var(--rood-rgb),.18);
+}
+.links a:hover::after, .links a:focus-visible::after, .links a:active::after{border-color:rgba(var(--rood-rgb),.35)}
+.links a:hover .naam, .links a:focus-visible .naam, .links a:active .naam{
+  color:var(--rood);
+  text-shadow:0 0 6px rgba(var(--rood-rgb),.85), 0 0 16px rgba(var(--rood-rgb),.4);
+}
+a:focus-visible{outline:2px solid var(--typ);outline-offset:3px}
 
 /* Maillijst (Kit) */
-.mail p{margin:.4rem 0 1.1rem;max-width:34ch;color:rgba(233,220,196,.82)}
+.mail p{margin:.4rem 0 1.1rem;max-width:34ch;color:rgba(var(--creme-rgb),.82)}
 .formkit-form[data-uid]{
   background:transparent !important;
   border:0 !important;
@@ -154,13 +174,13 @@ a:focus-visible{outline:2px solid var(--roze);outline-offset:3px}
 .formkit-form[data-uid] [data-style="clean"],
 .formkit-form[data-uid] .formkit-fields{padding:0 !important}
 .formkit-form[data-uid] .formkit-input{
-  background:rgba(4,25,30,.6) !important;
+  background:rgba(var(--schaduw-rgb),.6) !important;
   color:var(--creme) !important;
-  border:1px solid rgba(233,220,196,.25) !important;
+  border:1px solid rgba(var(--creme-rgb),.25) !important;
   border-radius:4px !important;
   font-family:inherit !important;
 }
-.formkit-form[data-uid] .formkit-input::placeholder{color:rgba(233,220,196,.5) !important}
+.formkit-form[data-uid] .formkit-input::placeholder{color:rgba(var(--creme-rgb),.5) !important}
 .formkit-form[data-uid] .formkit-submit{
   background:var(--rood) !important;
   color:#1c0503 !important;
@@ -180,31 +200,31 @@ a:focus-visible{outline:2px solid var(--roze);outline-offset:3px}
   width:auto !important;
   height:auto !important;
   padding:.35rem .7rem !important;
-  /*border:1px solid rgba(233,220,196,.35) !important;*/
+  border:1px solid rgba(var(--creme-rgb),.35) !important;
   border-radius:4px !important;
   color:var(--creme) !important;
   font-family:inherit !important;
   font-size:12px !important;
   line-height:1.2 !important;
   text-decoration:none !important;
-  opacity:.20 !important;
+  opacity:.55 !important;
   box-shadow:none !important;
 }
 
 footer{
   width:var(--kolom);margin:0 auto;
   padding:2rem 0 calc(3rem + env(safe-area-inset-bottom));
-  border-top:1px solid rgba(233,220,196,.12);
+  border-top:1px solid rgba(var(--creme-rgb),.12);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;
-  font-size:.95rem;color:rgba(233,220,196,.62);
+  font-size:.95rem;color:rgba(var(--creme-rgb),.62);
 }
-footer a{text-decoration-color:rgba(233,220,196,.35);text-underline-offset:3px}
+footer a{text-decoration-color:rgba(var(--creme-rgb),.35);text-underline-offset:3px}
 footer p{margin:0}
 
 /* Beige tekst: lichte waas, grove randen en een klein spoor naar links */
 h2, .onder, .links .naam, .links .wat, .mail > p, footer a, footer p, .leeg-venster p{
   filter:url(#kruim);
-  text-shadow:-3px 0 1px rgba(233,220,196,.16), -7px 0 3px rgba(233,220,196,.07);
+  text-shadow:-3px 0 1px rgba(var(--creme-rgb),.16), -7px 0 3px rgba(var(--creme-rgb),.07);
 }
 @media (prefers-reduced-motion: reduce){
   h2, .onder, .links .naam, .links .wat, .mail > p, footer a, footer p{text-shadow:none}
@@ -219,8 +239,8 @@ footer .label{text-transform:none}
 .lek{
   inset:-10%;
   background:
-    radial-gradient(38vmax 28vmax at 2% 18%, rgba(255,138,61,.75), transparent 70%),
-    radial-gradient(26vmax 36vmax at 100% 88%, rgba(255,51,36,.5), transparent 70%);
+    radial-gradient(38vmax 28vmax at 2% 18%, rgba(var(--lek1-rgb),.75), transparent 70%),
+    radial-gradient(26vmax 36vmax at 100% 88%, rgba(var(--lek2-rgb),.5), transparent 70%);
   mix-blend-mode:screen;
   filter:blur(24px);
   opacity:.12;
@@ -244,7 +264,7 @@ footer .label{text-transform:none}
 .flikker.donker{background:#000;mix-blend-mode:normal}
 .vignet{
   inset:0;
-  background:radial-gradient(ellipse 85% 75% at 50% 45%, transparent 50%, rgba(2,14,17,.5) 82%, rgba(1,8,10,.88) 100%);
+  background:radial-gradient(ellipse 85% 75% at 50% 45%, transparent 50%, rgba(var(--vignet-rgb),.5) 82%, rgba(var(--vignet2-rgb),.88) 100%);
 }
 
 /* Wie minder beweging wil, krijgt een stilstaand beeld */
@@ -286,11 +306,11 @@ footer .label{text-transform:none}
 
     <nav aria-label="Luister en volg Claudio">
       <ul class="links">
-        <li><a href="https://open.spotify.com/artist/71VXnuUFVovyRzxIEhHRKj"><span class="led"></span><span class="naam">Spotify</span><span class="wat">luister</span></a></li>
-        <li><a href="https://music.apple.com/nl/artist/claudio/1884292991"><span class="led"></span><span class="naam">Apple Music</span><span class="wat">luister</span></a></li>
-        <li><a href="https://www.youtube.com/@claudiomuziek"><span class="led"></span><span class="naam">YouTube</span><span class="wat">kijk</span></a></li>
-        <li><a href="https://www.instagram.com/claudiomuziek/"><span class="led"></span><span class="naam">Instagram</span><span class="wat">volg</span></a></li>
-        <li><a href="https://www.tiktok.com/@claudiomuziek"><span class="led"></span><span class="naam">TikTok</span><span class="wat">volg</span></a></li>
+        <li><a href="https://open.spotify.com/artist/71VXnuUFVovyRzxIEhHRKj"><span class="naam">Spotify</span><span class="wat">luister</span></a></li>
+        <li><a href="https://music.apple.com/nl/artist/claudio/1884292991"><span class="naam">Apple Music</span><span class="wat">luister</span></a></li>
+        <li><a href="https://www.youtube.com/@claudiomuziek"><span class="naam">YouTube</span><span class="wat">kijk</span></a></li>
+        <li><a href="https://www.instagram.com/claudiomuziek/"><span class="naam">Instagram</span><span class="wat">volg</span></a></li>
+        <li><a href="https://www.tiktok.com/@claudiomuziek"><span class="naam">TikTok</span><span class="wat">volg</span></a></li>
       </ul>
     </nav>
 
@@ -403,6 +423,15 @@ footer .label{text-transform:none}
     baseY = Math.round(lh * 0.5);
   }
 
+  let typKleur = '#cadbc0', typRgb = '202,219,192';
+  function leesKleuren() {
+    const cs = getComputedStyle(document.body);
+    typKleur = cs.getPropertyValue('--typ').trim() || typKleur;
+    typRgb = cs.getPropertyValue('--typ-rgb').trim() || typRgb;
+  }
+  window.claudioKleuren = leesKleuren;
+  leesKleuren();
+
   let fase = 'wacht', n = 0, volgende = performance.now() + (STIL ? 0 : 1500), glitch = 0;
 
   function stapTyp(nu) {
@@ -432,7 +461,7 @@ footer .label{text-transform:none}
     if (tekst && fase !== 'leeg') {
       // het spoor: een uitgesmeerde schaduw links van de tekst
       sctx2.clearRect(0, 0, lw, lh);
-      sctx2.fillStyle = '#ff9eb4';
+      sctx2.fillStyle = typKleur;
       sctx2.fillText(tekst, startX, baseY);
       const lengte = fase === 'weg' ? 22 : 12 + Math.random() * 4;
       for (let s = lengte; s >= 1; s--) {
@@ -440,7 +469,7 @@ footer .label{text-transform:none}
         lctx.drawImage(spoor, -s * 1.15, (Math.random() < .1 ? 1 : 0));
       }
       lctx.globalAlpha = fase === 'weg' ? Math.max(0, 1 - glitch) : 1;
-      lctx.fillStyle = '#ff9eb4';
+      lctx.fillStyle = typKleur;
       lctx.fillText(tekst, startX, baseY);
       lctx.globalAlpha = 1;
 
@@ -465,7 +494,7 @@ footer .label{text-transform:none}
     }
     // vage blokjes in de achtergrond, zoals bij een kapotte videostream
     if (Math.random() < .5) {
-      lctx.fillStyle = Math.random() < .5 ? 'rgba(255,158,180,.06)' : 'rgba(150,215,225,.05)';
+      lctx.fillStyle = Math.random() < .5 ? 'rgba(' + typRgb + ',.06)' : 'rgba(150,215,225,.05)';
       for (let b = 0; b < 4; b++) lctx.fillRect((Math.random() * lw) | 0, (Math.random() * lh) | 0, 4, 4);
     }
 
